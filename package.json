@@ -1,0 +1,17 @@
+{
+  "name": "aio-devops-tools",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/client",
+    "apps/server"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=apps/server\" \"npm run dev --workspace=apps/client\"",
+    "build": "npm run build --workspace=apps/server && npm run build --workspace=apps/client",
+    "start": "concurrently \"npm run start --workspace=apps/server\" \"npm run start --workspace=apps/client\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
